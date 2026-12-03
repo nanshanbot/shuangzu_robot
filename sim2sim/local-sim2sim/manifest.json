@@ -1,0 +1,12 @@
+{
+  "name": "shuangzu",
+  "module": {
+    "asset_root": "module/asset/mjcf/robot.xml",
+    "sim2sim_profile": "module/config/sim2sim.profile.json"
+  },
+  "policy": {
+    "path": "module/policy/policy.onnx",
+    "obs_dim": 27,
+    "action_dim": 6
+  }
+}

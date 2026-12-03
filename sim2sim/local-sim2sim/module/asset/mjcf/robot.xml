@@ -1,0 +1,91 @@
+<mujoco model="robot">
+  <compiler angle="radian" eulerseq="xyz" meshdir="../meshes" autolimits="true" fusestatic="false" discardvisual="false" />
+  <visual>
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.8 0.8 0.8" specular="0.2 0.2 0.2"/>
+    <global offwidth="1280" offheight="720" />
+  </visual>
+  <asset>
+    <texture name="__mjv_skybox" type="skybox" builtin="gradient" rgb1="0.18 0.30 0.42" rgb2="0.82 0.88 0.92" width="128" height="768"/>
+    <texture name="__mjv_ground_texture" type="2d" builtin="checker" rgb1="0.44 0.51 0.56" rgb2="0.80 0.84 0.87" width="256" height="256"/>
+    <material name="__mjv_ground_material" texture="__mjv_ground_texture" texrepeat="40 40" texuniform="true" reflectance="0.04"/>
+
+
+
+
+
+
+    <mesh name="mesh_0_base_link" file="base_link.STL" scale="1 1 1" />
+    <mesh name="mesh_1_R1_link" file="R1_link.STL" scale="1 1 1" />
+    <mesh name="mesh_2_R2_link" file="R2_link.STL" scale="1 1 1" />
+    <mesh name="mesh_3_R3_link" file="R3_link.STL" scale="1 1 1" />
+    <mesh name="mesh_4_L1_link" file="L1_link.STL" scale="1 1 1" />
+    <mesh name="mesh_5_L2_link" file="L2_link.STL" scale="1 1 1" />
+    <mesh name="mesh_6_L3_link" file="L3_link.STL" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <geom name="__mjv_default_floor" type="plane" pos="0 0 0" size="0 0 0.125" material="__mjv_ground_material" rgba="0.84 0.88 0.9 1" group="0" friction="0.9 0.006 0.0005" contype="15" conaffinity="15"/>
+
+
+
+    <body name="base_link" pos="0 0 0.72740327">
+      <freejoint name="root_freejoint" />
+      <site name="imu" size="0.005" rgba="0 0 0 0" />
+      <inertial pos="-0.000040522 -0.000003895 -0.054324533" quat="1 0 0 0" mass="0.936264417" diaginertia="0.002031723 0.001589896 0.002798595" />
+      <geom name="base_link_visual_0" type="mesh" mesh="mesh_0_base_link" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="base_link_collision_0" type="mesh" mesh="mesh_0_base_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+      <body name="R1_link" pos="0.000013226 -0.0616 -0.088999" quat="0.707105483 0.70710808 0 0">
+        <joint name="R1_joint" type="hinge" axis="0 0 1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.005" />
+        <inertial pos="-0.000268699 0.000066728 0.05284204" quat="1 0 0 0" mass="0.281545189" diaginertia="0.000343684 0.000175568 0.000218412" />
+          <geom name="R1_link_visual_0" type="mesh" mesh="mesh_1_R1_link" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" mass="0" />
+        <geom name="R1_link_collision_0" type="mesh" mesh="mesh_1_R1_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+        <body name="R2_link" pos="0.026287 0 0.0635">
+          <joint name="R2_joint" type="hinge" axis="-1 0 0" range="-1.57 1.57" limited="true" damping="0.05" armature="0.005" />
+          <inertial pos="-0.020708029 -0.163931762 0.001798963" quat="1 0 0 0" mass="0.690663643" diaginertia="0.001731272 0.000402922 0.001731272" />
+              <geom name="R2_link_visual_0" type="mesh" mesh="mesh_2_R2_link" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" mass="0" />
+          <geom name="R2_link_collision_0" type="mesh" mesh="mesh_2_R2_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+          <body name="R3_link" pos="-0.022552 -0.32786 0.0225">
+            <joint name="R3_joint" type="hinge" axis="0 0 -1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.005" />
+            <inertial pos="0.003453936 -0.145426924 -0.024906053" quat="1 0 0 0" mass="1.236578531" diaginertia="0.002134234 0.001415739 0.002723847" />
+                  <geom name="R3_link_visual_0" type="mesh" mesh="mesh_3_R3_link" rgba="0.792156863 0.819607843 0.933333333 1" contype="0" conaffinity="0" group="2" mass="0" />
+            <geom name="R3_link_collision_0" type="mesh" mesh="mesh_3_R3_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+            <site name="right_foot" pos="0.0012 -0.2836 -0.0231" size="0.01" rgba="0 0 1 0" />
+          </body>
+        </body>
+      </body>
+      <body name="L1_link" pos="0.000013226 0.0616 -0.089001" quat="0.707105483 0.70710808 0 0">
+        <joint name="L1_joint" type="hinge" axis="0 0 -1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.005" />
+        <inertial pos="-0.000268699 -0.000066728 -0.05284204" quat="1 0 0 0" mass="0.281545189" diaginertia="0.000343684 0.000175568 0.000218412" />
+          <geom name="L1_link_visual_0" type="mesh" mesh="mesh_4_L1_link" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" mass="0" />
+        <geom name="L1_link_collision_0" type="mesh" mesh="mesh_4_L1_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+        <body name="L2_link" pos="0.026287 0 -0.0635">
+          <joint name="L2_joint" type="hinge" axis="-1 0 0" range="-1.57 1.57" limited="true" damping="0.05" armature="0.005" />
+          <inertial pos="-0.0207072 -0.163931762 -0.001741023" quat="1 0 0 0" mass="0.690663643" diaginertia="0.001731272 0.000402922 0.001731272" />
+              <geom name="L2_link_visual_0" type="mesh" mesh="mesh_5_L2_link" rgba="1 1 1 1" contype="0" conaffinity="0" group="2" mass="0" />
+          <geom name="L2_link_collision_0" type="mesh" mesh="mesh_5_L2_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+          <body name="L3_link" pos="-0.022448 -0.32786 -0.022448">
+            <joint name="L3_joint" type="hinge" axis="0 0 1" range="-1.57 1.57" limited="true" damping="0.05" armature="0.005" />
+            <inertial pos="0.00357059 -0.145422139 0.02488241" quat="1 0 0 0" mass="1.236578531" diaginertia="0.002130461 0.001419511 0.002723847" />
+                  <geom name="L3_link_visual_0" type="mesh" mesh="mesh_6_L3_link" rgba="0.792156863 0.819607843 0.933333333 1" contype="0" conaffinity="0" group="2" mass="0" />
+            <geom name="L3_link_collision_0" type="mesh" mesh="mesh_6_L3_link" rgba="0.45 0.48 0.52 0" contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.002" />
+            <site name="left_foot" pos="0.0010 -0.2836 0.0204" size="0.01" rgba="1 0 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="R1_joint" joint="R1_joint" kp="100" kv="2" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-23 23" />
+    <position name="R2_joint" joint="R2_joint" kp="100" kv="2" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-23 23" />
+    <position name="R3_joint" joint="R3_joint" kp="100" kv="2" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-23 23" />
+    <position name="L1_joint" joint="L1_joint" kp="100" kv="2" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-23 23" />
+    <position name="L2_joint" joint="L2_joint" kp="100" kv="2" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-23 23" />
+    <position name="L3_joint" joint="L3_joint" kp="100" kv="2" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-23 23" />
+  </actuator>
+
+  <sensor>
+    <velocimeter name="imu_lin_vel" site="imu" />
+    <gyro name="imu_ang_vel" site="imu" />
+    <subtreeangmom name="root_angmom" body="base_link" />
+  </sensor>
+
+</mujoco>

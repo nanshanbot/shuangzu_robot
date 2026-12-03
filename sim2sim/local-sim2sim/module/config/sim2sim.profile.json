@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": "0.1",
+  "kind": "stackforce.sim2sim.profile",
+  "id": "local-sim2sim",
+  "browserJobId": "sim-29ff7d27a2f4",
+  "mappingMode": "manual",
+  "name": "shuangzu",
+  "source": "local",
+  "exampleId": null,
+  "createdBy": "mujoco_online_gui",
+  "model": {
+    "format": "mjcf",
+    "rootPath": "mjcf/robot.xml",
+    "browserUrl": null,
+    "assetBaseUri": null
+  },
+  "policy": {
+    "label": "policy.onnx",
+    "format": "onnx",
+    "browserUrl": null,
+    "bundlePath": "module/policy/policy.onnx",
+    "inputName": "obs",
+    "outputName": "action",
+    "observationDim": 27,
+    "actionDim": 6,
+    "inputShapes": [
+      {
+        "name": "obs",
+        "dim": 27,
+        "shape": [
+          1,
+          27
+        ]
+      }
+    ],
+    "outputShapes": [
+      {
+        "name": "action",
+        "dim": 6,
+        "shape": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "schemaVersion": "0.1",
+    "kind": "stackforce.robot_assembly",
+    "source": "local",
+    "projectId": "local",
+    "assetBaseUri": null,
+    "robotRootPath": "mjcf/robot.xml",
+    "runtimeRootPath": "mjcf/robot.xml",
+    "generatedRootPath": "stackforce_auto_scene.xml",
+    "entryStrategy": "direct_model",
+    "sceneTemplate": "model_only",
+    "requiresUserSceneSelection": false,
+    "notes": [
+      "Local imports are auto-assembled from the selected robot model root.",
+      "The imported root is already loadable as the runtime model root."
+    ]
+  },
+  "observation": {
+    "inputName": "obs",
+    "dim": 27,
+    "groups": [
+      {
+        "id": "obs:0:1",
+        "label": "sensor:imu_ang_vel:Wx",
+        "span": "[0:1]",
+        "source": "sensordata[3]",
+        "dim": 1,
+        "sourceType": "sensor",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Wx（传感器·本体局部角速度）."
+      },
+      {
+        "id": "obs:1:2",
+        "label": "sensor:imu_ang_vel:Wy",
+        "span": "[1:2]",
+        "source": "sensordata[4]",
+        "dim": 1,
+        "sourceType": "sensor",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Wy（传感器·本体局部角速度）."
+      },
+      {
+        "id": "obs:2:3",
+        "label": "sensor:imu_ang_vel:Wz",
+        "span": "[2:3]",
+        "source": "sensordata[5]",
+        "dim": 1,
+        "sourceType": "sensor",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Wz（传感器·本体局部角速度）."
+      },
+      {
+        "id": "obs:3:4",
+        "label": "derived:projected_gravity:item0",
+        "span": "[3:4]",
+        "source": "derived[0]",
+        "dim": 1,
+        "sourceType": "base_orientation",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Projected Gravity X（本体投影重力）."
+      },
+      {
+        "id": "obs:4:5",
+        "label": "derived:projected_gravity:item1",
+        "span": "[4:5]",
+        "source": "derived[1]",
+        "dim": 1,
+        "sourceType": "base_orientation",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Projected Gravity Y（本体投影重力）."
+      },
+      {
+        "id": "obs:5:6",
+        "label": "derived:projected_gravity:item2",
+        "span": "[5:6]",
+        "source": "derived[2]",
+        "dim": 1,
+        "sourceType": "base_orientation",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Projected Gravity Z（本体投影重力）."
+      },
+      {
+        "id": "obs:6:7",
+        "label": "runtime:command_vxyaw:cmd0",
+        "span": "[6:7]",
+        "source": "remoteCommand[0]",
+        "dim": 1,
+        "sourceType": "command",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Vx（遥控·期望线速度）."
+      },
+      {
+        "id": "obs:7:8",
+        "label": "runtime:command_vxyaw:cmd1",
+        "span": "[7:8]",
+        "source": "remoteCommand[1]",
+        "dim": 1,
+        "sourceType": "command",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Vy（遥控·期望线速度）."
+      },
+      {
+        "id": "obs:8:9",
+        "label": "runtime:command_vxyaw:cmd2",
+        "span": "[8:9]",
+        "source": "remoteCommand[2]",
+        "dim": 1,
+        "sourceType": "command",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from Yaw Rate（遥控·期望偏航角速度）."
+      },
+      {
+        "id": "obs:9:10",
+        "label": "state:joint_pos:qpos7",
+        "span": "[9:10]",
+        "source": "qpos[7]",
+        "dim": 1,
+        "sourceType": "joint_position",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from R1_joint（关节位置）."
+      },
+      {
+        "id": "obs:10:11",
+        "label": "state:joint_pos:qpos8",
+        "span": "[10:11]",
+        "source": "qpos[8]",
+        "dim": 1,
+        "sourceType": "joint_position",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from R2_joint（关节位置）."
+      },
+      {
+        "id": "obs:11:12",
+        "label": "state:joint_pos:qpos9",
+        "span": "[11:12]",
+        "source": "qpos[9]",
+        "dim": 1,
+        "sourceType": "joint_position",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from R3_joint（关节位置）."
+      },
+      {
+        "id": "obs:12:13",
+        "label": "state:joint_pos:qpos10",
+        "span": "[12:13]",
+        "source": "qpos[10]",
+        "dim": 1,
+        "sourceType": "joint_position",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from L1_joint（关节位置）."
+      },
+      {
+        "id": "obs:13:14",
+        "label": "state:joint_pos:qpos11",
+        "span": "[13:14]",
+        "source": "qpos[11]",
+        "dim": 1,
+        "sourceType": "joint_position",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from L2_joint（关节位置）."
+      },
+      {
+        "id": "obs:14:15",
+        "label": "state:joint_pos:qpos12",
+        "span": "[14:15]",
+        "source": "qpos[12]",
+        "dim": 1,
+        "sourceType": "joint_position",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from L3_joint（关节位置）."
+      },
+      {
+        "id": "obs:15:16",
+        "label": "state:joint_vel:qvel6",
+        "span": "[15:16]",
+        "source": "qvel[6]",
+        "dim": 1,
+        "sourceType": "joint_velocity",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from R1_joint（关节速度）."
+      },
+      {
+        "id": "obs:16:17",
+        "label": "state:joint_vel:qvel7",
+        "span": "[16:17]",
+        "source": "qvel[7]",
+        "dim": 1,
+        "sourceType": "joint_velocity",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from R2_joint（关节速度）."
+      },
+      {
+        "id": "obs:17:18",
+        "label": "state:joint_vel:qvel8",
+        "span": "[17:18]",
+        "source": "qvel[8]",
+        "dim": 1,
+        "sourceType": "joint_velocity",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from R3_joint（关节速度）."
+      },
+      {
+        "id": "obs:18:19",
+        "label": "state:joint_vel:qvel9",
+        "span": "[18:19]",
+        "source": "qvel[9]",
+        "dim": 1,
+        "sourceType": "joint_velocity",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from L1_joint（关节速度）."
+      },
+      {
+        "id": "obs:19:20",
+        "label": "state:joint_vel:qvel10",
+        "span": "[19:20]",
+        "source": "qvel[10]",
+        "dim": 1,
+        "sourceType": "joint_velocity",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from L2_joint（关节速度）."
+      },
+      {
+        "id": "obs:20:21",
+        "label": "state:joint_vel:qvel11",
+        "span": "[20:21]",
+        "source": "qvel[11]",
+        "dim": 1,
+        "sourceType": "joint_velocity",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from L3_joint（关节速度）."
+      },
+      {
+        "id": "obs:21:22",
+        "label": "history:previous_action:action0",
+        "span": "[21:22]",
+        "source": "lastAction[0]",
+        "dim": 1,
+        "sourceType": "previous_action",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from t-1 R1_joint（Action）."
+      },
+      {
+        "id": "obs:22:23",
+        "label": "history:previous_action:action1",
+        "span": "[22:23]",
+        "source": "lastAction[1]",
+        "dim": 1,
+        "sourceType": "previous_action",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from t-1 R2_joint（Action）."
+      },
+      {
+        "id": "obs:23:24",
+        "label": "history:previous_action:action2",
+        "span": "[23:24]",
+        "source": "lastAction[2]",
+        "dim": 1,
+        "sourceType": "previous_action",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from t-1 R3_joint（Action）."
+      },
+      {
+        "id": "obs:24:25",
+        "label": "history:previous_action:action3",
+        "span": "[24:25]",
+        "source": "lastAction[3]",
+        "dim": 1,
+        "sourceType": "previous_action",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from t-1 L1_joint（Action）."
+      },
+      {
+        "id": "obs:25:26",
+        "label": "history:previous_action:action4",
+        "span": "[25:26]",
+        "source": "lastAction[4]",
+        "dim": 1,
+        "sourceType": "previous_action",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from t-1 L2_joint（Action）."
+      },
+      {
+        "id": "obs:26:27",
+        "label": "history:previous_action:action5",
+        "span": "[26:27]",
+        "source": "lastAction[5]",
+        "dim": 1,
+        "sourceType": "previous_action",
+        "targetMode": "manual",
+        "manual": true,
+        "requirements": [],
+        "statusHint": "Manual OBS bus mapping from t-1 L3_joint（Action）."
+      }
+    ],
+    "assignments": {
+      "obs:0:1": "sensor:imu_ang_vel:Wx",
+      "obs:1:2": "sensor:imu_ang_vel:Wy",
+      "obs:2:3": "sensor:imu_ang_vel:Wz",
+      "obs:3:4": "derived:projected_gravity:item0",
+      "obs:4:5": "derived:projected_gravity:item1",
+      "obs:5:6": "derived:projected_gravity:item2",
+      "obs:6:7": "runtime:command_vxyaw:cmd0",
+      "obs:7:8": "runtime:command_vxyaw:cmd1",
+      "obs:8:9": "runtime:command_vxyaw:cmd2",
+      "obs:9:10": "state:joint_pos:qpos7",
+      "obs:10:11": "state:joint_pos:qpos8",
+      "obs:11:12": "state:joint_pos:qpos9",
+      "obs:12:13": "state:joint_pos:qpos10",
+      "obs:13:14": "state:joint_pos:qpos11",
+      "obs:14:15": "state:joint_pos:qpos12",
+      "obs:15:16": "state:joint_vel:qvel6",
+      "obs:16:17": "state:joint_vel:qvel7",
+      "obs:17:18": "state:joint_vel:qvel8",
+      "obs:18:19": "state:joint_vel:qvel9",
+      "obs:19:20": "state:joint_vel:qvel10",
+      "obs:20:21": "state:joint_vel:qvel11",
+      "obs:21:22": "history:previous_action:action0",
+      "obs:22:23": "history:previous_action:action1",
+      "obs:23:24": "history:previous_action:action2",
+      "obs:24:25": "history:previous_action:action3",
+      "obs:25:26": "history:previous_action:action4",
+      "obs:26:27": "history:previous_action:action5"
+    },
+    "transforms": {},
+    "removedAssignments": {}
+  },
+  "action": {
+    "outputName": "action",
+    "dim": 6,
+    "groups": [
+      {
+        "id": "action-0",
+        "index": 0,
+        "label": "action[0]",
+        "span": "[0:1]",
+        "source": "candidate actuator R1_joint",
+        "dim": 1,
+        "action": "action[0]",
+        "actuator": "R1_joint",
+        "target": "R1_joint",
+        "targetType": "actuator",
+        "joint": "R1_joint",
+        "mode": "manual",
+        "scale": "draft target = default + action * scale",
+        "limit": "confirm ctrl range, torque/position mode, clip, and rate limit",
+        "targetMode": "model_order",
+        "manual": true,
+        "requirements": [
+          {
+            "kind": "actuator",
+            "names": [
+              "R1_joint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "action-1",
+        "index": 1,
+        "label": "action[1]",
+        "span": "[1:2]",
+        "source": "candidate actuator R2_joint",
+        "dim": 1,
+        "action": "action[1]",
+        "actuator": "R2_joint",
+        "target": "R2_joint",
+        "targetType": "actuator",
+        "joint": "R2_joint",
+        "mode": "manual",
+        "scale": "draft target = default + action * scale",
+        "limit": "confirm ctrl range, torque/position mode, clip, and rate limit",
+        "targetMode": "model_order",
+        "manual": true,
+        "requirements": [
+          {
+            "kind": "actuator",
+            "names": [
+              "R2_joint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "action-2",
+        "index": 2,
+        "label": "action[2]",
+        "span": "[2:3]",
+        "source": "candidate actuator R3_joint",
+        "dim": 1,
+        "action": "action[2]",
+        "actuator": "R3_joint",
+        "target": "R3_joint",
+        "targetType": "actuator",
+        "joint": "R3_joint",
+        "mode": "manual",
+        "scale": "draft target = default + action * scale",
+        "limit": "confirm ctrl range, torque/position mode, clip, and rate limit",
+        "targetMode": "model_order",
+        "manual": true,
+        "requirements": [
+          {
+            "kind": "actuator",
+            "names": [
+              "R3_joint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "action-3",
+        "index": 3,
+        "label": "action[3]",
+        "span": "[3:4]",
+        "source": "candidate actuator L1_joint",
+        "dim": 1,
+        "action": "action[3]",
+        "actuator": "L1_joint",
+        "target": "L1_joint",
+        "targetType": "actuator",
+        "joint": "L1_joint",
+        "mode": "manual",
+        "scale": "draft target = default + action * scale",
+        "limit": "confirm ctrl range, torque/position mode, clip, and rate limit",
+        "targetMode": "model_order",
+        "manual": true,
+        "requirements": [
+          {
+            "kind": "actuator",
+            "names": [
+              "L1_joint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "action-4",
+        "index": 4,
+        "label": "action[4]",
+        "span": "[4:5]",
+        "source": "candidate actuator L2_joint",
+        "dim": 1,
+        "action": "action[4]",
+        "actuator": "L2_joint",
+        "target": "L2_joint",
+        "targetType": "actuator",
+        "joint": "L2_joint",
+        "mode": "manual",
+        "scale": "draft target = default + action * scale",
+        "limit": "confirm ctrl range, torque/position mode, clip, and rate limit",
+        "targetMode": "model_order",
+        "manual": true,
+        "requirements": [
+          {
+            "kind": "actuator",
+            "names": [
+              "L2_joint"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "action-5",
+        "index": 5,
+        "label": "action[5]",
+        "span": "[5:6]",
+        "source": "candidate actuator L3_joint",
+        "dim": 1,
+        "action": "action[5]",
+        "actuator": "L3_joint",
+        "target": "L3_joint",
+        "targetType": "actuator",
+        "joint": "L3_joint",
+        "mode": "manual",
+        "scale": "draft target = default + action * scale",
+        "limit": "confirm ctrl range, torque/position mode, clip, and rate limit",
+        "targetMode": "model_order",
+        "manual": true,
+        "requirements": [
+          {
+            "kind": "actuator",
+            "names": [
+              "L3_joint"
+            ]
+          }
+        ]
+      }
+    ],
+    "jointAssignments": {
+      "action-0": "actuator-0",
+      "action-1": "actuator-1",
+      "action-2": "actuator-2",
+      "action-3": "actuator-3",
+      "action-4": "actuator-4",
+      "action-5": "actuator-5"
+    },
+    "removedJointAssignments": {},
+    "control": {
+      "action-0": {
+        "mode": "position",
+        "kp": 100,
+        "kd": 2,
+        "scale": 0.5,
+        "offset": 0,
+        "limit": 23,
+        "sign": 1,
+        "initialAngle": null
+      },
+      "action-1": {
+        "mode": "position",
+        "kp": 100,
+        "kd": 2,
+        "scale": 0.5,
+        "offset": 0,
+        "limit": 23,
+        "sign": 1,
+        "initialAngle": null
+      },
+      "action-2": {
+        "mode": "position",
+        "kp": 100,
+        "kd": 2,
+        "scale": 0.5,
+        "offset": 0,
+        "limit": 23,
+        "sign": 1,
+        "initialAngle": 0.25
+      },
+      "action-3": {
+        "mode": "position",
+        "kp": 100,
+        "kd": 2,
+        "scale": 0.5,
+        "offset": 0,
+        "limit": 23,
+        "sign": 1,
+        "initialAngle": null
+      },
+      "action-4": {
+        "mode": "position",
+        "kp": 100,
+        "kd": 2,
+        "scale": 0.5,
+        "offset": 0,
+        "limit": 23,
+        "sign": 1,
+        "initialAngle": null
+      },
+      "action-5": {
+        "mode": "position",
+        "kp": 100,
+        "kd": 2,
+        "scale": 0.5,
+        "offset": 0,
+        "limit": 23,
+        "sign": 1,
+        "initialAngle": -0.25
+      }
+    }
+  },
+  "runtime": {
+    "engine": "generic_runtime",
+    "family": "generic_onnx_mjcf",
+    "projectId": "local",
+    "controllerHint": "GenericPolicyRuntimeController",
+    "timing": {
+      "simDt": 0.001,
+      "controlDt": 0.02,
+      "decimation": 20,
+      "frequencyHz": 50
+    },
+    "command": {
+      "enabled": false,
+      "components": [],
+      "defaults": [],
+      "limits": []
+    },
+    "pose": {
+      "resetKeyframe": null,
+      "defaultKeyframe": null,
+      "jointPositions": {
+        "L1_joint": 0,
+        "L2_joint": 0,
+        "L3_joint": -0.25,
+        "R1_joint": 0,
+        "R2_joint": 0,
+        "R3_joint": 0.25
+      },
+      "rootZMode": "offset",
+      "groundPreset": "simready-grid",
+      "rootOffset": [
+        0,
+        0,
+        0
+      ],
+      "sourceGroundZ": 0
+    },
+    "state": {
+      "phaseClock": false,
+      "previousAction": true,
+      "actionHistory": false,
+      "motorTargetCache": false,
+      "virtualServoState": false,
+      "footContact": false,
+      "referenceMotion": false,
+      "actuatorNet": false,
+      "extraOnnxInput": false,
+      "normalization": false
+    },
+    "adapters": {
+      "version": 1,
+      "adapters": [
+        {
+          "id": "command_sequence",
+          "type": "command_sequence",
+          "enabled": false,
+          "params": {
+            "dim": 1,
+            "keyframes": "[{\"time\":0,\"values\":[0]}]",
+            "interpolation": "step",
+            "playback": "hold"
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 1
+            }
+          ]
+        },
+        {
+          "id": "command",
+          "type": "command",
+          "enabled": false,
+          "params": {
+            "dim": 3,
+            "components": "vx, vy, yaw_rate",
+            "defaultValue": "0, 0, 0",
+            "initialValue": "0, 0, 0",
+            "min": "-1, -1, -2",
+            "max": "1, 1, 2",
+            "exposeToControl": true,
+            "deadzone": 0.08,
+            "releaseBehavior": "zero",
+            "forwardSign": 1,
+            "strafeSign": 1,
+            "turnSign": 1,
+            "walkPreset": "0.4, 0, 0",
+            "stopPreset": "0, 0, 0",
+            "normalize": false
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "phase_clock",
+          "type": "phase_clock",
+          "enabled": false,
+          "params": {
+            "dim": 4,
+            "format": "cos_sin_4",
+            "clockMode": "fixed_period_steps",
+            "period": 27,
+            "update": "policy_step",
+            "initialPhase": 0,
+            "reset": "zero",
+            "referenceLinearSpeed": 1,
+            "referenceYawSpeed": 1,
+            "translationFrequencyScale": 1,
+            "yawFrequencyScale": 1,
+            "minimumPeriodSeconds": 0.5,
+            "maximumPeriodSeconds": 1,
+            "baseFrequencyHz": 1.25,
+            "frequencyGainHzPerCommand": 0.3333333333333333,
+            "maximumCommandMagnitude": 1.5,
+            "idleCommandThreshold": 0.0001
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "previous_action",
+          "type": "previous_action",
+          "enabled": false,
+          "params": {
+            "actionDim": 0,
+            "initial": "zero",
+            "useClipped": true,
+            "useScaled": false
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 0
+            }
+          ]
+        },
+        {
+          "id": "action_history",
+          "type": "action_history",
+          "enabled": true,
+          "params": {
+            "actionDim": 6,
+            "frames": 1,
+            "order": "old_to_new",
+            "initialize": "zero",
+            "includeCurrent": false,
+            "useClipped": true,
+            "useScaled": false
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "signal_history",
+          "type": "signal_history",
+          "enabled": false,
+          "params": {
+            "sourceId": "",
+            "sourceDim": 1,
+            "frames": 2,
+            "order": "new_to_old",
+            "initialize": "zero",
+            "includeCurrent": true,
+            "scale": 1,
+            "componentScale": "",
+            "bias": 0,
+            "componentBias": "",
+            "clip": "-inf, inf"
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "motor_target_cache",
+          "type": "motor_target_cache",
+          "enabled": false,
+          "params": {
+            "actionDim": 0,
+            "actionScale": 0.5,
+            "maxVelocity": 0,
+            "initialDelaySteps": 0
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 0
+            }
+          ]
+        },
+        {
+          "id": "virtual_servo_state",
+          "type": "virtual_servo_state",
+          "enabled": false,
+          "params": {
+            "actionDim": 0,
+            "targetSource": "previous_position_target",
+            "kp": 35,
+            "kd": 1.2,
+            "inertia": 1,
+            "controlDt": 0.02,
+            "actionSmoothing": 0.35,
+            "actionClip": 1,
+            "jointDamping": 0,
+            "jointArmature": 0,
+            "resetPosition": "policy_zero",
+            "clampPosition": true,
+            "zeroFirstPolicyInput": true
+          },
+          "outputs": [
+            {
+              "target": "internal",
+              "start": 0,
+              "length": 0
+            }
+          ]
+        },
+        {
+          "id": "foot_contact",
+          "type": "foot_contact",
+          "enabled": false,
+          "params": {
+            "footGeoms": ""
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "reference_motion",
+          "type": "reference_motion",
+          "enabled": false,
+          "params": {
+            "dim": 0,
+            "timestepSource": "time_step",
+            "maxTimeStep": 0,
+            "anchorBody": "",
+            "bodyNames": "",
+            "defaultJointPos": "",
+            "actionOutput": "actions",
+            "jointPosOutput": "joint_pos",
+            "jointVelOutput": "joint_vel",
+            "bodyQuatOutput": "body_quat_w",
+            "bodyPosOutput": "body_pos_w",
+            "bodyLinVelOutput": "body_lin_vel_w",
+            "bodyAngVelOutput": "body_ang_vel_w"
+          },
+          "outputs": [
+            {
+              "target": "observation",
+              "start": 0,
+              "length": 0
+            }
+          ]
+        },
+        {
+          "id": "actuator_net",
+          "type": "actuator_net",
+          "enabled": false,
+          "params": {
+            "url": "",
+            "inputName": "input",
+            "outputName": "output",
+            "actionDim": 0,
+            "inputWidth": 6,
+            "controlTarget": "ctrl",
+            "mode": "target_error_history",
+            "defaultJointPos": "",
+            "policyDefaultJointPos": "",
+            "policyToModelOrder": "",
+            "modelToPolicyOrder": "",
+            "initialRootHeight": 0,
+            "actionScale": 1,
+            "hipScaleReduction": 1,
+            "hipIndices": "",
+            "lagSteps": 0,
+            "torqueLimit": 0
+          },
+          "outputs": [
+            {
+              "target": "internal",
+              "start": 0,
+              "length": 0
+            }
+          ]
+        },
+        {
+          "id": "extra_onnx_input",
+          "type": "extra_onnx_input",
+          "enabled": false,
+          "params": {
+            "inputName": "time_step",
+            "dim": 1,
+            "source": "time_step",
+            "dtype": "float32",
+            "update": "policy_step"
+          },
+          "outputs": [
+            {
+              "target": "onnx_input",
+              "start": 0,
+              "length": 1,
+              "inputName": "time_step"
+            }
+          ]
+        },
+        {
+          "id": "constant_zero",
+          "type": "constant_zero",
+          "enabled": false,
+          "params": {
+            "value": 0
+          },
+          "outputs": [
+            {
+              "target": "internal",
+              "start": 0,
+              "length": 1
+            }
+          ]
+        },
+        {
+          "id": "normalization_scale",
+          "type": "normalization_scale",
+          "enabled": false,
+          "params": {
+            "length": 0,
+            "meanSource": "none",
+            "stdSource": "none",
+            "clip": "-inf, inf",
+            "epsilon": 0.000001
+          },
+          "outputs": [
+            {
+              "target": "internal",
+              "start": 0,
+              "length": 0
+            }
+          ]
+        }
+      ]
+    },
+    "notes": [
+      "Generic adapter contract: dimensions are inferred from the loaded model or policy metadata.",
+      "Observation semantics cannot be recovered from ONNX+MJCF alone for this shape; assign sources and save a policy_adapter.json.",
+      "Observation groups were generated from explicit ONNX OBS bus assignments in the GUI.",
+      "Imported from a saved Sim2Sim profile."
+    ],
+    "exportInference": {
+      "source": "server",
+      "family": "server_inferred_generic_policy"
+    }
+  },
+  "validation": {
+    "level": "pass",
+    "errors": [],
+    "warnings": []
+  }
+}
