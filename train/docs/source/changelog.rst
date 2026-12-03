@@ -36,6 +36,7 @@ Added
 Changed
 ^^^^^^^
 
+- The Shuangzu repository no longer ships mjlab upstream automation and release instructions.
 - Shuangzu now rewards ``base_link`` stability during locomotion. For forward and
   backward commands, it prioritizes swing-phase knee flexion (joints 3 and 6),
   rewards hip pitch sweep (joints 1 and 4), and penalizes hip roll motion
