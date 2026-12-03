@@ -13,6 +13,9 @@ Added
   Its 50 Hz policy uses a gait phase observation and alternating foot contact
   and clearance rewards.
   The swing height target rises 5.5 cm above the stance height.
+- The ``play`` command loads ONNX policies via ``--checkpoint-file``. The
+  Shuangzu deployment policy is available at ``policies/policy.onnx`` for
+  playback in Viser through ``sim2sim/run.sh`` from the repository root.
 - Added ``play --checkpoint-file latest`` to load the last checkpoint of the newest
   local run. Contribution by @Kaweees.
 - Added ``GridPatternCfg.offset`` to shift the ray grid in frame-local XY.

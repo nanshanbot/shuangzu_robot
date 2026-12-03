@@ -11,8 +11,3 @@ __pycache__/
 
 # Local hardware deployment (not part of the published snapshot).
 /real/
-
-# Sim2Sim runtime output.
-/sim2sim/local-sim2sim/my_sim2sim/sim2sim_report.json
-/sim2sim/local-sim2sim/my_sim2sim/observation_trace_live_*.jsonl
-/sim2sim/local-sim2sim/my_sim2sim/observation_live_runner.log

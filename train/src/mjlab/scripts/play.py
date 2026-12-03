@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
+import numpy as np
 import torch
 import tyro
 
@@ -38,7 +39,7 @@ class PlayConfig:
   wandb_checkpoint_name: str | None = None
   """Optional checkpoint name within the W&B run to load (e.g. 'model_4000.pt')."""
   checkpoint_file: str | None = None
-  """Local checkpoint path, or 'latest' for the newest local run's last checkpoint."""
+  """Local .pt or .onnx policy path, or 'latest' for the newest local checkpoint."""
   motion_file: str | None = None
   num_envs: int | None = None
   device: str | None = None
@@ -55,6 +56,67 @@ class PlayConfig:
 
   # Internal flag used by demo script.
   _demo_mode: tyro.conf.Suppress[bool] = False
+
+
+def _load_onnx_policy(path: Path, env: RslRlVecEnvWrapper):
+  try:
+    import onnxruntime as ort
+  except ImportError as error:
+    raise RuntimeError(
+      "Install onnxruntime in the play environment to load ONNX policies."
+    ) from error
+
+  options = ort.SessionOptions()
+  options.intra_op_num_threads = 1
+  session = ort.InferenceSession(
+    str(path), sess_options=options, providers=["CPUExecutionProvider"]
+  )
+  inputs, outputs = session.get_inputs(), session.get_outputs()
+  if len(inputs) != 1 or len(outputs) != 1 or inputs[0].type != "tensor(float)":
+    raise ValueError(
+      "ONNX play requires one float32 actor input and one action output."
+    )
+
+  observations = env.get_observations()
+  actor = observations["actor"]
+  if not isinstance(actor, torch.Tensor) or actor.ndim != 2:
+    raise ValueError(
+      "ONNX play requires a flat actor observation for each environment."
+    )
+  expected_input = tuple(actor.shape)
+  input_shape = inputs[0].shape
+  if len(input_shape) != 2 or any(
+    isinstance(dim, int) and dim != expected
+    for dim, expected in zip(input_shape, expected_input, strict=True)
+  ):
+    raise ValueError(
+      f"ONNX actor expects {input_shape}, but this task provides {expected_input}. "
+      "Select the task used to export the policy and match the model's batch size."
+    )
+
+  metadata = session.get_modelmeta().custom_metadata_map
+  obs_names = env.unwrapped.observation_manager.active_terms["actor"]
+  if (
+    "observation_names" in metadata
+    and metadata["observation_names"].split(",") != obs_names
+  ):
+    raise ValueError("ONNX observation term order differs from the selected task.")
+  if "joint_names" in metadata:
+    joint_names = env.unwrapped.scene["robot"].joint_names
+    if metadata["joint_names"].split(",") != list(joint_names):
+      raise ValueError("ONNX joint order differs from the selected task.")
+
+  action_shape = (env.num_envs, env.num_actions)
+  input_name, output_name = inputs[0].name, outputs[0].name
+
+  def policy(obs) -> torch.Tensor:
+    [actions] = session.run([output_name], {input_name: obs["actor"].cpu().numpy()})
+    if not isinstance(actions, np.ndarray) or actions.shape != action_shape:
+      raise ValueError(f"ONNX actions must have shape {action_shape} for this task.")
+    return torch.from_numpy(actions).to(env.device, dtype=torch.float32)
+
+  policy(observations)
+  return policy
 
 
 def run_play(task_id: str, cfg: PlayConfig):
@@ -187,6 +249,7 @@ def run_play(task_id: str, cfg: PlayConfig):
     )
 
   env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
+  onnx_play = resume_path is not None and resume_path.suffix.lower() == ".onnx"
   if DUMMY_MODE:
     action_shape: tuple[int, ...] = env.unwrapped.action_space.shape
     if cfg.agent == "zero":
@@ -205,6 +268,10 @@ def run_play(task_id: str, cfg: PlayConfig):
           return 2 * torch.rand(action_shape, device=env.unwrapped.device) - 1
 
       policy = PolicyRandom()
+  elif onnx_play:
+    assert resume_path is not None
+    policy = _load_onnx_policy(resume_path, env)
+    print(f"[INFO]: ONNX policy ready: {resume_path}", flush=True)
   else:
     runner_cls = load_runner_cls(task_id) or MjlabOnPolicyRunner
     runner = runner_cls(env, asdict(agent_cfg), device=device)
@@ -215,7 +282,7 @@ def run_play(task_id: str, cfg: PlayConfig):
 
   # Build checkpoint manager for hot-swapping checkpoints in the viewer.
   ckpt_manager: CheckpointManager | None = None
-  if TRAINED_MODE and resume_path is not None:
+  if TRAINED_MODE and resume_path is not None and not onnx_play:
     _ckpt_runner = runner
 
     def _reload_policy(path: str):
